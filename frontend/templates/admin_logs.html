@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <span class="badge">ADMIN</span>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/admin/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/admin/dashboard">Analytics Overview</a>
+    <a href="/admin/users">User Management</a>
+    <a href="/admin/models">AI Model Registry</a>
+    <a href="/admin/api-keys">API Keys</a>
+    <a href="/admin/theme">Theme &amp; Branding</a>
+    <a href="/admin/logs" class="active">Audit Logs</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">Tamper-Evident Audit Trail</h2>
+    <div class="card" style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border-color); color: var(--muted-text);">
+            <th style="padding: 0.65rem;">Timestamp</th>
+            <th style="padding: 0.65rem;">Action</th>
+            <th style="padding: 0.65rem;">Role</th>
+            <th style="padding: 0.65rem;">Resource</th>
+            <th style="padding: 0.65rem;">IP</th>
+            <th style="padding: 0.65rem;">Chain Hash</th>
+          </tr>
+        </thead>
+        <tbody id="logs-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const tbody = document.getElementById("logs-tbody");
+  const logs = await VeriLens.apiRequest("/api/admin/logs");
+  tbody.innerHTML = logs.map((l) => `
+    <tr style="border-bottom:1px solid var(--border-color);">
+      <td style="padding:0.65rem;">${new Date(l.created_at).toLocaleString()}</td>
+      <td style="padding:0.65rem;"><strong>${l.action}</strong></td>
+      <td style="padding:0.65rem;">${l.actor_role || "--"}</td>
+      <td style="padding:0.65rem;">${l.resource_type || "--"}</td>
+      <td style="padding:0.65rem;">${l.ip_address || "--"}</td>
+      <td style="padding:0.65rem;font-family:monospace;">${l.entry_hash || "--"}</td>
+    </tr>`).join("");
+});
+</script>
+{% endblock %}

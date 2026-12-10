@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <span class="badge">ADMIN</span>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/admin/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/admin/dashboard">Analytics Overview</a>
+    <a href="/admin/users">User Management</a>
+    <a href="/admin/models">AI Model Registry</a>
+    <a href="/admin/api-keys">API Keys</a>
+    <a href="/admin/theme" class="active">Theme &amp; Branding</a>
+    <a href="/admin/logs">Audit Logs</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">Theme &amp; Branding Configuration</h2>
+    <div id="theme-alert" class="alert"></div>
+    <div class="card" style="max-width: 520px;">
+      <form id="theme-form">
+        <div class="form-group"><label>Application Name</label><input name="app_name" class="form-control" value="VeriLens Forensics" /></div>
+        <div class="form-group"><label>Primary Accent Color</label><input name="primary_color" type="color" class="form-control" value="#635bff" /></div>
+        <div class="form-group"><label>Background Color</label><input name="background_color" type="color" class="form-control" value="#0b0f1e" /></div>
+        <button type="submit" class="btn btn-primary">Save &amp; Apply Theme</button>
+      </form>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.getElementById("theme-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const alertEl = document.getElementById("theme-alert");
+  try {
+    await VeriLens.apiRequest("/api/admin/theme", {
+      method: "PUT",
+      body: JSON.stringify({
+        app_name: f.app_name.value,
+        primary_color: f.primary_color.value,
+        background_color: f.background_color.value,
+      }),
+    });
+    alertEl.textContent = "Theme saved and applied.";
+    alertEl.className = "alert show alert-success";
+    VeriLens.loadTheme();
+  } catch (err) {
+    alertEl.textContent = err.message;
+    alertEl.className = "alert show alert-error";
+  }
+});
+</script>
+{% endblock %}

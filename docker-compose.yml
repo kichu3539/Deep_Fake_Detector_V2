@@ -1,0 +1,14 @@
+services:
+  verilens:
+    build: .
+    container_name: verilens_forensics
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: production
+      COOKIE_SECURE: "true"
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped

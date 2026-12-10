@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <span id="user-badge" style="color: var(--muted-text); font-size: 0.9rem;"></span>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/dashboard" class="active">Overview</a>
+    <a href="/detect/image">Image Detection</a>
+    <a href="/detect/video">Video Detection</a>
+    <a href="/history">Analysis History</a>
+    <a href="/reports">Forensic Reports</a>
+    <a href="/settings">Account Settings</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1.25rem;">Forensic Workspace</h2>
+    <div class="grid-3">
+      <div class="card"><div class="stat-label">Account Status</div><div id="stat-status" class="stat-value">--</div></div>
+      <div class="card"><div class="stat-label">Email Verification</div><div id="stat-verified" class="stat-value">--</div></div>
+      <div class="card"><div class="stat-label">API Access</div><div id="stat-api" class="stat-value">--</div></div>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const me = await VeriLens.apiRequest("/api/auth/me");
+    document.getElementById("user-badge").textContent = me.email;
+    document.getElementById("stat-status").textContent = me.status.toUpperCase();
+    document.getElementById("stat-verified").textContent = me.is_verified ? "Verified" : "Pending";
+    document.getElementById("stat-api").textContent = me.api_access_enabled ? "Enabled" : "Disabled";
+  } catch (_) {
+    window.location.href = "/login";
+  }
+});
+</script>
+{% endblock %}

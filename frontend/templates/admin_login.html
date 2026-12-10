@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="auth-wrapper">
+  <div class="glass-card">
+    <span class="badge">Restricted Access</span>
+    <h2 style="margin: 0.7rem 0 0.4rem;">Administrator Console</h2>
+    <p style="color: var(--muted-text); margin-bottom: 1.5rem;">Separate privileged session with strict RBAC auditing.</p>
+    <div id="auth-alert" class="alert"></div>
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label for="email">Administrator Email</label>
+        <input id="email" name="email" type="email" class="form-control" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" class="form-control" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Authenticate Admin</button>
+    </form>
+  </div>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="/static/js/auth.js"></script>{% endblock %}

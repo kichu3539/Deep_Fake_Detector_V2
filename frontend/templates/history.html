@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <a href="/dashboard" class="btn btn-outline">Dashboard</a>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/dashboard">Overview</a>
+    <a href="/detect/image">Image Forensics</a>
+    <a href="/detect/video">Video Forensics</a>
+    <a href="/history" class="active">Analysis History</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">Forensic Analysis History</h2>
+    <div id="history-alert" class="alert"></div>
+    <div class="card" style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border-color); color: var(--muted-text);">
+            <th style="padding: 0.75rem;">File</th>
+            <th style="padding: 0.75rem;">Type</th>
+            <th style="padding: 0.75rem;">Verdict</th>
+            <th style="padding: 0.75rem;">Risk</th>
+            <th style="padding: 0.75rem;">AI Score</th>
+            <th style="padding: 0.75rem;">Date</th>
+            <th style="padding: 0.75rem;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="history-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/static/js/history.js"></script>{% endblock %}

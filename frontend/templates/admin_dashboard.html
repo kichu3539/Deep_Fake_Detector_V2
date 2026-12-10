@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <span class="badge">ADMIN</span>
+  <span id="admin-badge" style="color: var(--muted-text); font-size: 0.9rem;"></span>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/admin/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/admin/dashboard" class="active">Analytics Overview</a>
+    <a href="/admin/users">User Management</a>
+    <a href="/admin/models">AI Model Registry</a>
+    <a href="/admin/api-keys">API Keys</a>
+    <a href="/admin/theme">Theme &amp; Branding</a>
+    <a href="/admin/logs">Audit Logs</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">Administrator Control Plane</h2>
+    <div class="card">
+      <p style="color: var(--muted-text);">
+        Authenticated administrator session active. Phase 6 and Phase 9 modules attach live model registry,
+        user governance, theme publishing, and telemetry widgets directly to this shell.
+      </p>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const admin = await VeriLens.apiRequest("/api/auth/admin/me");
+    document.getElementById("admin-badge").textContent = admin.email;
+  } catch (_) {
+    window.location.href = "/admin/login";
+  }
+});
+</script>
+{% endblock %}

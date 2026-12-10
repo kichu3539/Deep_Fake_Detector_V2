@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <span class="badge">ADMIN</span>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/admin/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/admin/dashboard">Analytics Overview</a>
+    <a href="/admin/users" class="active">User Management</a>
+    <a href="/admin/models">AI Model Registry</a>
+    <a href="/admin/api-keys">API Keys</a>
+    <a href="/admin/theme">Theme &amp; Branding</a>
+    <a href="/admin/logs">Audit Logs</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">Registered User Governance</h2>
+    <div id="admin-alert" class="alert"></div>
+    <div class="card" style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border-color); color: var(--muted-text);">
+            <th style="padding: 0.75rem;">Name</th>
+            <th style="padding: 0.75rem;">Email</th>
+            <th style="padding: 0.75rem;">Role</th>
+            <th style="padding: 0.75rem;">Status</th>
+            <th style="padding: 0.75rem;">Analyses</th>
+            <th style="padding: 0.75rem;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/static/js/admin.js"></script>{% endblock %}

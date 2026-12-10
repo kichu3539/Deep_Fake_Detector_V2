@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard.css" />
+<link rel="stylesheet" href="/static/css/detection.css" />
+{% endblock %}
+{% block nav_links %}
+  <button class="btn btn-outline" onclick="VeriLens.logout('/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/dashboard">Overview</a>
+    <a href="/detect/image" class="active">Image Detection</a>
+    <a href="/detect/video">Video Detection</a>
+    <a href="/history">Analysis History</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">Image Forensic Detection</h2>
+    <div id="detect-alert" class="alert"></div>
+
+    <div class="card">
+      <form id="image-detect-form">
+        <div id="dropzone" class="dropzone">
+          <p><strong>Drag &amp; drop an image here</strong> or click to browse</p>
+          <p style="color: var(--muted-text); font-size: 0.85rem; margin-top: 0.35rem;">Supported: JPG, JPEG, PNG, WEBP</p>
+          <input id="media-file" type="file" accept=".jpg,.jpeg,.png,.webp" hidden />
+        </div>
+        <div id="preview-box" class="preview-box">
+          <img id="preview-img" alt="Uploaded preview" />
+        </div>
+        <div id="progress-track" class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <p id="status-text" style="color: var(--muted-text); margin-top: 0.75rem; font-size: 0.9rem;"></p>
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Run Forensic Analysis</button>
+      </form>
+    </div>
+
+    <section id="result-panel" class="card" style="margin-top: 1.5rem; display: none;">
+      <h3>Forensic Assessment</h3>
+      <div class="result-grid">
+        <div class="metric-box"><div class="label">Classification</div><div id="res-class" class="value">--</div></div>
+        <div class="metric-box"><div class="label">Risk Level</div><div id="res-risk" class="value">--</div></div>
+        <div class="metric-box"><div class="label">AI Score (Raw)</div><div id="res-ai" class="value">--</div></div>
+        <div class="metric-box"><div class="label">Human-Origin Score</div><div id="res-human" class="value">--</div></div>
+        <div class="metric-box"><div class="label">Model Confidence</div><div id="res-conf" class="value">--</div></div>
+        <div class="metric-box"><div class="label">Primary Model</div><div id="res-model" class="value" style="font-size: 0.95rem;">--</div></div>
+      </div>
+
+      <p id="res-explanation" style="margin-bottom: 1rem;"></p>
+      <p style="font-size: 0.8rem; color: var(--muted-text); word-break: break-all;">SHA-256: <span id="res-hash"></span></p>
+
+      <h4 style="margin: 1.25rem 0 0.5rem;">Observed Forensic Evidence</h4>
+      <ul id="res-evidence" class="evidence-list"></ul>
+
+      <h4 style="margin: 1.25rem 0 0.5rem;">Visual Indicators</h4>
+      <div id="artifact-grid" class="artifact-grid"></div>
+
+      <h4 style="margin: 1.25rem 0 0.5rem;">Extracted Metadata</h4>
+      <pre id="res-metadata" style="background: var(--background-color); padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8rem;"></pre>
+    </section>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/static/js/detection.js"></script>{% endblock %}

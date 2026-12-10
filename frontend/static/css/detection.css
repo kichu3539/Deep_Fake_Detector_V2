@@ -1,0 +1,224 @@
+.dropzone {
+  border: 2px dashed rgba(99, 91, 255, 0.45);
+  border-radius: var(--border-radius);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  background: rgba(99, 91, 255, 0.04);
+}
+.dropzone.dragover {
+  background: rgba(99, 91, 255, 0.14);
+  border-color: var(--primary-color);
+}
+
+.preview-box {
+  margin-top: 1.25rem;
+  text-align: center;
+  display: none;
+}
+.preview-box img,
+.preview-box video {
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 1rem;
+  display: none;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-color);
+  transition: width 0.2s ease;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.metric-box {
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem;
+}
+.metric-box .label {
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+.metric-box .value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.risk-high { color: #f87171; }
+.risk-medium { color: #fbbf24; }
+.risk-low { color: #34d399; }
+.risk-indeterminate { color: #94a3b8; }
+
+.evidence-list {
+  margin-left: 1.25rem;
+  color: var(--text-color);
+}
+.evidence-list li {
+  margin-bottom: 0.45rem;
+}
+
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.artifact-card img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+/* Phase 7: Interactive Forensic Comparison Slider */
+.compare-section {
+  grid-column: 1 / -1;
+}
+.compare-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin: 0.75rem auto;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  user-select: none;
+  touch-action: none;
+  --pos: 50%;
+}
+.compare-base {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.compare-overlay-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  pointer-events: none;
+}
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  background: var(--primary-color);
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(99, 91, 255, 0.7);
+}
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.compare-badge {
+  position: absolute;
+  top: 12px;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(11, 15, 30, 0.78);
+  color: #e6eaf5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.compare-badge-left { left: 12px; }
+.compare-badge-right { right: 12px; }
+
+.compare-overlay-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 5;
+}
+.compare-range {
+  width: 100%;
+  max-width: 680px;
+  display: block;
+  margin: 0.5rem auto 0.25rem;
+  accent-color: var(--primary-color);
+}
+.compare-notice {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted-text);
+  margin-bottom: 0.75rem;
+}
+
+.region-notes {
+  margin-top: 0.75rem;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--muted-text);
+}
+.region-notes li {
+  margin-bottom: 0.35rem;
+}
+
+/* Video Timeline */
+.timeline-strip {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding: 0.75rem 0;
+}
+.frame-chip {
+  min-width: 155px;
+  background: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.frame-chip.suspicious {
+  border-color: var(--danger-color);
+  background: rgba(239, 68, 68, 0.1);
+}
+.frame-chip img {
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+}

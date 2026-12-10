@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }} | VeriLens Forensics</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header class="navbar">
+    <a href="/" class="brand"><span data-brand-name>VeriLens Forensics</span></a>
+    <nav class="nav-links">
+      {% block nav_links %}
+      <a href="/login">User Login</a>
+      <a href="/register" class="btn btn-primary">Get Started</a>
+      <a href="/admin/login" style="color: var(--muted-text); font-size: 0.85rem;">Admin Portal</a>
+      {% endblock %}
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <script src="/static/js/app.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/dashboard.css" />{% endblock %}
+{% block nav_links %}
+  <span class="badge">ADMIN</span>
+  <button class="btn btn-outline" onclick="VeriLens.logout('/admin/login')">Sign Out</button>
+{% endblock %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="/admin/dashboard">Analytics Overview</a>
+    <a href="/admin/users">User Management</a>
+    <a href="/admin/models">AI Model Registry</a>
+    <a href="/admin/api-keys" class="active">API Keys</a>
+    <a href="/admin/theme">Theme &amp; Branding</a>
+    <a href="/admin/logs">Audit Logs</a>
+  </aside>
+  <main class="main-panel">
+    <h2 style="margin-bottom: 1rem;">External Detector API Credentials</h2>
+    <div class="card">
+      <p style="color: var(--muted-text); margin-bottom: 1rem;">
+        External detector API keys are encrypted at rest with Fernet symmetric encryption and never returned in plaintext.
+        Manage or rotate external detector keys from the <a href="/admin/models" style="color: var(--primary-color);">AI Model Registry</a>.
+      </p>
+      <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--border-color); color: var(--muted-text);">
+            <th style="padding: 0.75rem;">Model</th>
+            <th style="padding: 0.75rem;">Endpoint</th>
+            <th style="padding: 0.75rem;">Auth Method</th>
+            <th style="padding: 0.75rem;">Key Stored</th>
+          </tr>
+        </thead>
+        <tbody id="apikeys-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const tbody = document.getElementById("apikeys-tbody");
+  const models = await VeriLens.apiRequest("/api/admin/models");
+  const external = models.filter((m) => m.model_format === "external_api");
+  if (!external.length) {
+    tbody.innerHTML = `<tr><td colspan="4" style="padding:0.75rem;color:var(--muted-text);">No external API models registered yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = external.map((m) => `
+    <tr style="border-bottom:1px solid var(--border-color);">
+      <td style="padding:0.75rem;"><strong>${m.name}</strong> v${m.version}</td>
+      <td style="padding:0.75rem;">${m.api_endpoint || "--"}</td>
+      <td style="padding:0.75rem;">${(m.api_auth_method || "none").toUpperCase()}</td>
+      <td style="padding:0.75rem;"><span class="badge">${m.has_api_key ? "ENCRYPTED" : "NONE"}</span></td>
+    </tr>`).join("");
+});
+</script>
+{% endblock %}
+
+

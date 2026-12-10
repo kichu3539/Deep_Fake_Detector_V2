@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="container">
+  <section class="glass-card" style="text-align: center; padding: 3.5rem 2rem; margin-bottom: 2rem;">
+    <span class="badge">Explainable Digital Media Forensics</span>
+    <h1 style="font-size: 2.4rem; margin: 1rem 0;">Verify Synthetic, Manipulated &amp; Deepfake Media</h1>
+    <p style="max-width: 680px; margin: 0 auto 2rem; color: var(--muted-text);">
+      Run multi-model forensic inspection on images and videos with region heatmaps, frame-level timelines,
+      EXIF metadata auditing, and SHA-256 chain-of-custody PDF reports.
+    </p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="/register" class="btn btn-primary">Create Analyst Account</a>
+      <a href="/api/docs" class="btn btn-outline">Explore REST API Docs</a>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    <div class="card">
+      <h3>6-Class Forensic Taxonomy</h3>
+      <p style="color: var(--muted-text); margin-top: 0.5rem;">
+        Separates AI-generated, human-origin, AI-edited, face-swapped, suspicious, and inconclusive outcomes rather than forcing binary guesses.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Pluggable Model Registry</h3>
+      <p style="color: var(--muted-text); margin-top: 0.5rem;">
+        Load PyTorch, ONNX, Keras/H5, SavedModel, or encrypted external API detectors behind a unified inference contract.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Tamper-Evident Audit Trail</h3>
+      <p style="color: var(--muted-text); margin-top: 0.5rem;">
+        Every analysis logs file SHA-256 digests, model versions, and hash-chained audit events for reproducible review.
+      </p>
+    </div>
+  </section>
+</main>
+{% endblock %}
